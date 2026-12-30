@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>30-Day Burn Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== HOME / 30-DAY PLAN VIEW ==================== -->
+    <section id="home-view" class="view active">
+      <header class="home-header">
+        <div class="brand">
+          <div class="brand-badge">🔥</div>
+          <div>
+            <h1>30-Day Burn Challenge</h1>
+            <p class="subtitle">Full Body · Progressive Daily Challenge</p>
+          </div>
+        </div>
+        <button id="settings-btn" class="icon-btn" title="Settings / Firebase" aria-label="Settings">⚙️</button>
+      </header>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-label">Day</span>
+          <span id="stat-day" class="stat-value">1/30</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Completed</span>
+          <span id="stat-completed" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Reps</span>
+          <span id="stat-reps" class="stat-value">0</span>
+        </div>
+      </div>
+
+      <div class="today-card">
+        <div class="today-top">
+          <div>
+            <span class="day-pill" id="today-pill">DAY 1</span>
+            <h2 id="today-title">Full Body Ignition</h2>
+            <p id="today-subtitle" class="muted">Push-ups · Squats · Plank · Jumping Jacks</p>
+          </div>
+          <div class="burn-circle">
+            <span id="today-target-total">110</span>
+            <small>REPS</small>
+          </div>
+        </div>
+
+        <div id="today-exercises" class="today-exercise-list"></div>
+
+        <div class="target-muscles-row">
+          <span class="muted small-label">Target Muscles:</span>
+          <div id="today-muscle-tags" class="muscle-tags"></div>
+        </div>
+
+        <button id="start-day-btn" class="primary-cta">
+          <span>🔥 Start Day</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h3>30-Day Plan</h3>
+        <span id="sync-status" class="sync-badge">💾 Local Save</span>
+      </div>
+      <div id="days-grid" class="days-grid"></div>
+    </section>
+
+    <!-- ==================== ACTIVE WORKOUT (SCREENSHOT STYLE) ==================== -->
+    <section id="workout-view" class="view">
+      <!-- Top half: Neon rhythm track highway -->
+      <div class="highway-panel">
+        <div class="workout-topbar">
+          <button id="back-home-btn" class="hud-icon-btn" aria-label="Back">←</button>
+          <div class="workout-meta">
+            <span id="workout-day-label" class="workout-day-chip">DAY 1</span>
+            <span id="workout-ex-name" class="workout-ex-title">PUSH-UPS</span>
+          </div>
+          <div class="reps-hud">
+            <span class="reps-label">REPS</span>
+            <span id="reps-counter" class="reps-value">0/50</span>
+          </div>
+        </div>
+
+        <!-- Subtle neon equalizer bars on the horizon -->
+        <div id="equalizer" class="equalizer"></div>
+
+        <!-- Perspective 3-lane track -->
+        <div class="track-stage">
+          <svg class="track-lines-svg" viewBox="0 0 360 280" preserveAspectRatio="none">
+            <!-- Center dark highway fill -->
+            <polygon points="150,0 210,0 348,280 12,280" fill="rgba(5, 5, 16, 0.92)" />
+            <!-- Subtle horizontal perspective beats -->
+            <line x1="142" y1="36" x2="218" y2="36" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            <line x1="122" y1="86" x2="238" y2="86" stroke="rgba(255,255,255,0.10)" stroke-width="1.2" />
+            <line x1="94" y1="148" x2="266" y2="148" stroke="rgba(255,255,255,0.12)" stroke-width="1.4" />
+            <line x1="58" y1="216" x2="302" y2="216" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+            <!-- Inner lane dividers -->
+            <line x1="170" y1="0" x2="122" y2="280" stroke="rgba(255,255,255,0.16)" stroke-width="1.4" />
+            <line x1="190" y1="0" x2="238" y2="280" stroke="rgba(255,255,255,0.16)" stroke-width="1.4" />
+            <!-- Glowing neon outer rails -->
+            <line x1="150" y1="0" x2="12" y2="280" stroke="#ff3358" stroke-width="3.2" />
+            <line x1="210" y1="0" x2="348" y2="280" stroke="#18d4ff" stroke-width="3.2" />
+          </svg>
+
+          <!-- Scrolling cue notes rendered by JS -->
+          <div id="notes-layer" class="notes-layer"></div>
+
+          <!-- Bottom target buttons -->
+          <div class="target-buttons">
+            <button id="btn-left" class="lane-btn lane-left" type="button">LEFT</button>
+            <button id="btn-down" class="lane-btn lane-down" type="button">DOWN</button>
+            <button id="btn-right" class="lane-btn lane-right" type="button">RIGHT</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle BURN progress bar -->
+      <div class="burn-bar-wrap">
+        <span class="burn-label">BURN</span>
+        <div class="burn-track">
+          <div id="burn-fill" class="burn-fill" style="width: 0%">
+            <span class="burn-flame">🔥</span>
+          </div>
+        </div>
+        <span id="burn-pct" class="burn-pct">0%</span>
+      </div>
+
+      <!-- Compact bottom HUD (no cartoon room image, pure neon rhythm focus) -->
+      <div class="workout-footer">
+        <div class="muscle-hud inline">
+          <span class="pulse-dot"></span>
+          <span id="active-muscle-label">Chest · Triceps · Core</span>
+        </div>
+
+        <div class="scene-controls">
+          <button id="sound-toggle-btn" class="ctrl-pill" type="button">🔊 Beat</button>
+          <button id="pause-btn" class="ctrl-pill main-ctrl" type="button">⏸ Pause</button>
+          <button id="next-ex-btn" class="ctrl-pill" type="button">Next ⏭</button>
+        </div>
+
+        <!-- Exercise mini pill queue -->
+        <div id="ex-progress-pills" class="ex-progress-pills"></div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPLETE OVERLAY ==================== -->
+    <div id="complete-modal" class="modal hidden">
+      <div class="modal-card center">
+        <div class="trophy">🏆</div>
+        <h2 id="complete-title">Day 1 Complete!</h2>
+        <p id="complete-desc" class="muted">You crushed all 110 reps today!</p>
+        <div class="complete-stats">
+          <div><strong id="cmp-reps">110</strong><span>Reps</span></div>
+          <div><strong id="cmp-kcal">85</strong><span>Kcal</span></div>
+          <div><strong id="cmp-next">Day 2</strong><span>Next</span></div>
+        </div>
+        <button id="complete-home-btn" class="primary-cta">Back to Home</button>
+      </div>
+    </div>
+
+    <!-- ==================== FIREBASE / SETTINGS MODAL ==================== -->
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3>⚙️ Firebase &amp; Settings</h3>
+          <button id="close-settings-btn" class="icon-btn" type="button">✕</button>
+        </div>
+        <p class="muted small-text">
+          Your progress is automatically saved on this device (Local Storage).
+          To sync with Firebase Firestore, paste your Firebase Config JSON below.
+        </p>
+        <textarea id="firebase-config-input" rows="7" placeholder='{
+  "apiKey": "...",
+  "authDomain": "...",
+  "projectId": "..."
+}'></textarea>
+        <div class="modal-actions">
+          <button id="save-firebase-btn" class="primary-cta small">Save Firebase</button>
+          <button id="reset-progress-btn" class="danger-btn" type="button">Reset Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDKs (loaded gently so app works offline too) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
